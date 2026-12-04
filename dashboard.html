@@ -231,6 +231,690 @@
         body:not(.preview-mode) .outer-border {
             --big-bg-position: top;
             --big-bg-size: 160%;
+            --sbg: url('https://drive.dhog.org/rave/images/rave-wrap-star.svg');
+            --so: 6px;
+            --ss: calc(var(--cg) / 1.8);
+
+            --bi: 5px;
+            --cg: 22px;
+            --bw: 1px;
+            --bc: #8A6A3E;
+
+            --bi2: 0px;
+            --cg2: 35px;
+            --bw2: .8px;
+            --bc2: #B67729;
+
+            border: 0;
+            padding:
+                calc(var(--cg) * 3.141592653589793 / 2)
+                calc(var(--bi) + var(--bw) * 3);
+            margin: 0;
+            box-shadow: none;
+
+            background-image:
+                var(--sbg), var(--sbg), var(--sbg), var(--sbg),
+
+                radial-gradient(circle at 0 0,
+                    transparent calc(var(--cg) - var(--bw)),
+                    var(--bc) calc(var(--cg) - var(--bw)) var(--cg),
+                    transparent var(--cg)),
+                radial-gradient(circle at 100% 0,
+                    transparent calc(var(--cg) - var(--bw)),
+                    var(--bc) calc(var(--cg) - var(--bw)) var(--cg),
+                    transparent var(--cg)),
+                radial-gradient(circle at 100% 100%,
+                    transparent calc(var(--cg) - var(--bw)),
+                    var(--bc) calc(var(--cg) - var(--bw)) var(--cg),
+                    transparent var(--cg)),
+                radial-gradient(circle at 0 100%,
+                    transparent calc(var(--cg) - var(--bw)),
+                    var(--bc) calc(var(--cg) - var(--bw)) var(--cg),
+                    transparent var(--cg)),
+
+                linear-gradient(var(--bc), var(--bc)),
+                linear-gradient(var(--bc), var(--bc)),
+                linear-gradient(var(--bc), var(--bc)),
+                linear-gradient(var(--bc), var(--bc)),
+
+                radial-gradient(circle at 0 0,
+                    transparent calc(var(--cg2) - var(--bw2)),
+                    var(--bc2) calc(var(--cg2) - var(--bw2)) var(--cg2),
+                    transparent var(--cg2)),
+                radial-gradient(circle at 100% 0,
+                    transparent calc(var(--cg2) - var(--bw2)),
+                    var(--bc2) calc(var(--cg2) - var(--bw2)) var(--cg2),
+                    transparent var(--cg2)),
+                radial-gradient(circle at 100% 100%,
+                    transparent calc(var(--cg2) - var(--bw2)),
+                    var(--bc2) calc(var(--cg2) - var(--bw2)) var(--cg2),
+                    transparent var(--cg2)),
+                radial-gradient(circle at 0 100%,
+                    transparent calc(var(--cg2) - var(--bw2)),
+                    var(--bc2) calc(var(--cg2) - var(--bw2)) var(--cg2),
+                    transparent var(--cg2)),
+
+                linear-gradient(var(--bc2), var(--bc2)),
+                linear-gradient(var(--bc2), var(--bc2)),
+                linear-gradient(var(--bc2), var(--bc2)),
+                linear-gradient(var(--bc2), var(--bc2)),
+
+                linear-gradient(var(--forum-wrap-bg), var(--forum-wrap-bg));
+
+            background-repeat:
+                no-repeat, no-repeat, no-repeat, no-repeat,
+                no-repeat, no-repeat, no-repeat, no-repeat,
+                no-repeat, no-repeat, no-repeat, no-repeat,
+                no-repeat, no-repeat, no-repeat, no-repeat,
+                no-repeat, no-repeat, no-repeat, no-repeat,
+                repeat;
+
+            background-position:
+                calc(var(--ss) / 2) calc(var(--ss) / 2),
+                calc(100% - var(--ss) / 2) calc(var(--ss) / 2),
+                calc(100% - var(--ss) / 2) calc(100% - var(--ss) / 2),
+                calc(var(--ss) / 2) calc(100% - var(--ss) / 2),
+
+                var(--bi) var(--bi),
+                calc(100% - var(--bi)) var(--bi),
+                calc(100% - var(--bi)) calc(100% - var(--bi)),
+                var(--bi) calc(100% - var(--bi)),
+
+                calc(var(--bi) + var(--cg)) var(--bi),
+                calc(100% - var(--bi)) calc(var(--bi) + var(--cg)),
+                calc(var(--bi) + var(--cg)) calc(100% - var(--bi)),
+                var(--bi) calc(var(--bi) + var(--cg)),
+
+                var(--bi2) var(--bi2),
+                calc(100% - var(--bi2)) var(--bi2),
+                calc(100% - var(--bi2)) calc(100% - var(--bi2)),
+                var(--bi2) calc(100% - var(--bi2)),
+
+                calc(var(--bi2) + var(--cg2)) var(--bi2),
+                calc(100% - var(--bi2)) calc(var(--bi2) + var(--cg2)),
+                calc(var(--bi2) + var(--cg2)) calc(100% - var(--bi2)),
+                var(--bi2) calc(var(--bi2) + var(--cg2)),
+
+                var(--big-bg-position);
+
+            background-size:
+                var(--ss) var(--ss),
+                var(--ss) var(--ss),
+                var(--ss) var(--ss),
+                var(--ss) var(--ss),
+
+                var(--cg) var(--cg),
+                var(--cg) var(--cg),
+                var(--cg) var(--cg),
+                var(--cg) var(--cg),
+
+                calc(100% - var(--bi) * 2 - var(--cg) * 2) var(--bw),
+                var(--bw) calc(100% - var(--bi) * 2 - var(--cg) * 2),
+                calc(100% - var(--bi) * 2 - var(--cg) * 2) var(--bw),
+                var(--bw) calc(100% - var(--bi) * 2 - var(--cg) * 2),
+
+                var(--cg2) var(--cg2),
+                var(--cg2) var(--cg2),
+                var(--cg2) var(--cg2),
+                var(--cg2) var(--cg2),
+
+                calc(100% - var(--bi2) * 2 - var(--cg2) * 2) var(--bw2),
+                var(--bw2) calc(100% - var(--bi2) * 2 - var(--cg2) * 2),
+                calc(100% - var(--bi2) * 2 - var(--cg2) * 2) var(--bw2),
+                var(--bw2) calc(100% - var(--bi2) * 2 - var(--cg2) * 2),
+
+                var(--big-bg-size);
+        }
+
+        /* ── forum header geometry ── */
+        .forum-header {
+            width: calc(100% - var(--hd-chunk-pd-x) * 2);
+            max-width: var(--hd-wrap-max-width);
+            height: var(--hd-header-height);
+            margin: 0 auto calc(var(--hd-header-height) * -1);
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background: rgba(21,39,63,.72);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .forum-navbar {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .forum-logo {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 42px;
+        }
+
+        .forum-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .forum-nav-main {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            min-width: 0;
+        }
+
+        .forum-nav-link {
+            appearance: none;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            font: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ebcea7;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 14px;
+            line-height: 1;
+            transition: color .16s;
+        }
+
+        .forum-nav-link:hover,
+        .forum-nav-link[aria-expanded="true"] { color: #ba9868; }
+
+        .forum-nav-link small {
+            font-size: 8px;
+            opacity: .8;
+            transition: transform .16s;
+        }
+
+        .forum-nav-link[aria-expanded="true"] small { transform: rotate(180deg); }
+
+        .forum-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            display: none;
+            z-index: 1050;
+            padding: 20px 28px 24px;
+            background: #15273f;
+            color: #cdc0ae;
+            border: 1px solid rgba(205,192,174,.34);
+            box-shadow: 0 5px 16px rgba(0,0,0,.18);
+        }
+
+        .forum-dropdown.open { display: block; }
+
+        .forum-dropdown-grid {
+            display: grid;
+            gap: 42px;
+        }
+
+        .forum-dropdown-grid-castle {
+            grid-template-columns: minmax(260px, 1fr) minmax(300px, 1fr);
+        }
+
+        .forum-dropdown-grid-tower {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .forum-menu-column h3 {
+            margin: 0 0 14px;
+            font-family: "Open Sans","Segoe UI",Tahoma,sans-serif;
+            font-size: 17px;
+            line-height: 1.2;
+            font-weight: 400;
+            color: #cdc0ae;
+        }
+
+        .forum-menu-column h3.forum-menu-subhead { margin-top: 26px; }
+
+        .forum-menu-column > a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 0 11px;
+            color: #ebcea7;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .forum-menu-column > a:hover { color: #ba9868; }
+
+        .forum-menu-column > a i {
+            width: 18px;
+            flex: 0 0 18px;
+            text-align: center;
+        }
+
+        .forum-house-links,
+        .forum-place-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .forum-house-links a,
+        .forum-place-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .forum-house-links img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .forum-place-links img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            display: block;
+        }
+
+        @media (max-width: 760px) {
+            .forum-nav-main { gap: 12px; }
+            .forum-nav-link { font-size: 12px; gap: 5px; }
+            .forum-dropdown { padding: 18px 20px 22px; }
+            .forum-dropdown-grid-castle,
+            .forum-dropdown-grid-tower {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .forum-dropdown-grid-tower .forum-menu-column:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .forum-nav-link span,
+            .forum-nav-link small { display:none; }
+            .forum-navbar { gap: 12px; }
+            .forum-nav-main { gap: 18px; }
+            .forum-dropdown-grid-castle,
+            .forum-dropdown-grid-tower { grid-template-columns: 1fr; }
+            .forum-dropdown-grid-tower .forum-menu-column:last-child { grid-column: auto; }
+        }
+
+        /* ── real forum banner structure ── */
+        .site-header {
+            position: relative;
+            width: calc(100% - var(--hd-chunk-pd-x) * 2) !important;
+            margin: 0 auto 1.5rem;
+            background: var(--forum-wrap-bg);
+        }
+
+        .head-banner {
+            position: relative;
+            width: 100%;
+            height: var(--hd-site-banner-height);
+            background-image: url('https://raven-hd.github.io/tower/feather/hd_head_banner1.png');
+            background-position: center center !important;
+            background-size: cover !important;
+            background-repeat: no-repeat !important;
+        }
+
+        .head-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            box-sizing: border-box;
+            border-image-outset: 0;
+            border-image-repeat: stretch stretch;
+            border-style: solid;
+            border-image-source: url('https://drive.dhog.org/rave/images/inner-border-latest.svg');
+            border-image-slice: 32;
+            border-width: var(--rave-frame-border-width);
+            border-image-width: var(--rave-frame-border-width);
+            opacity: 1;
+        }
+
+        .page-description {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 18px;
+            z-index: 3;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .page-description h1 {
+            margin: 0;
+            font-family: 'Romul', serif;
+            font-weight: normal;
+            font-size: clamp(.85rem, 2.2vw, 1.35rem);
+            line-height: 1.1;
+            letter-spacing: 1.6px;
+            color: var(--gold);
+            text-shadow: 0 0 clamp(5px, 1vw, 10px) #000;
+            -webkit-text-stroke: clamp(.4px, .08vw, .8px) #0f1011;
+            paint-order: stroke fill;
+        }
+
+        /* the archive content starts on the same inner rhythm */
+        body:not(.preview-mode) .breadcrumb,
+        body:not(.preview-mode) .content,
+        body:not(.preview-mode) .site-footer {
+            width: calc(100% - var(--hd-chunk-pd-x) * 2);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body:not(.preview-mode) .breadcrumb,
+        body:not(.preview-mode) .content {
+            background: transparent;
+        }
+
+
+        /* ==========================================================
+           v5 — breadcrumbs / footer / compact page navigation
+           ========================================================== */
+
+        /* Хлебные крошки на форуме не имеют нашей старой верхней
+           внутренней подушки. Высоту задает отступ после баннера. */
+        body:not(.preview-mode) .breadcrumb {
+            width: calc(100% - var(--hd-chunk-pd-x) * 2);
+            min-height: 18px;
+            margin: 0 auto 16px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 18px;
+            background: transparent;
+        }
+
+        body:not(.preview-mode) .breadcrumb a,
+        body:not(.preview-mode) .breadcrumb span {
+            line-height: 18px;
+        }
+
+        /* Нижнее меню повторяет структуру footer-nav настоящего форума:
+           две ссылки — герб — две ссылки. */
+        .page-footer {
+            width: calc(100% - var(--hd-chunk-pd-x) * 2);
+            margin: 38px auto 8px;
+            color: #cdc0ae;
+        }
+
+        /*
+          На самом форуме footer-nav — компактная группа по центру,
+          а не панель на всю ширину страницы.
+        */
+        .footer-nav {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 72px 72px 156px 84px 72px;
+            align-items: center;
+            justify-content: center;
+            column-gap: 18px;
+            padding: 4px 0 8px;
+            border: 0;
+            background: transparent;
+        }
+
+        .footer-fun-icon {
+            width: 100%;
+            min-width: 0;
+            min-height: 58px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: #ebcea7;
+            text-decoration: none;
+            text-align: center;
+            font-size: 9px;
+            line-height: 1.18;
+            transition: color .16s, opacity .16s;
+        }
+
+        .footer-fun-icon i {
+            color: #ebcea7;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .footer-fun-icon:hover,
+        .footer-fun-icon:hover i {
+            color: #ba9868;
+        }
+
+        /* Центральный знак заметно крупнее соседних пунктов. */
+        .footer-home-link {
+            width: 156px;
+            height: 156px;
+            margin: 0 auto;
+            display: block;
+            color: #ebcea7;
+            text-decoration: none;
+        }
+
+        .footer-home-link .hd-logo-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            fill: currentColor;
+            color: #ebcea7;
+        }
+
+        /* Надпись по кругу в оригинальном знаке — отдельный SVG-текст.
+           Даем ему форумный Romul вместо браузерного шрифта по умолчанию. */
+        .footer-home-link .hd-logo-svg .textcircle {
+            font-family: 'Romul', serif;
+            font-size: 27px;
+            letter-spacing: 2.5px;
+            fill: currentColor;
+        }
+
+        .footer-home-link:hover {
+            color: #ba9868;
+        }
+
+        .footer-copyright {
+            padding: 10px 12px 4px;
+            color: #8fa0b4;
+            font-size: 8px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .footer-copyright p {
+            margin: 2px 0 0;
+        }
+
+        /* более компактные кнопки навигации */
+        .scroll-btns {
+            right: 18px;
+            bottom: 18px;
+            gap: 5px;
+        }
+
+        .scroll-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 11px;
+            box-shadow: 0 2px 7px rgba(0,0,0,.34);
+        }
+
+        @media (max-width: 700px) {
+            .footer-nav {
+                grid-template-columns: 60px 60px 126px 72px 60px;
+                column-gap: 10px;
+            }
+            .footer-home-link {
+                width: 126px;
+                height: 126px;
+            }
+            .footer-fun-icon {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .footer-nav {
+                width: 100%;
+                grid-template-columns: 1fr 1fr;
+                row-gap: 10px;
+            }
+            .footer-home-link {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+
+        /* Верхнее меню: прозрачно поверх баннера, непрозрачно при прокрутке. */
+        .forum-header {
+            transition: background-color .18s ease;
+        }
+        .forum-header.is-scrolled {
+            background: #15273f;
+        }
+
+
+
+        /* базовый стиль хлебных крошек — как на Перышке */
+        .breadcrumb {
+            font-size:12px;
+            color:var(--text);
+        }
+
+        .breadcrumb a {
+            color:inherit;
+            text-decoration:none;
+            transition:opacity var(--speed);
+        }
+
+        .breadcrumb a:hover { opacity:.8; }
+
+        .breadcrumb-sep {
+            color:var(--text);
+        }
+
+        .breadcrumb-cur {
+            color:var(--gold);
+        }
+
+
+        /* Shops belong to the shared project dashboard. */
+        .dashboard-shops {
+            max-width:690px;
+            margin:8px auto 0;
+            padding-top:20px;
+            border-top:1px solid var(--border);
+        }
+        .dashboard-shops h2 {
+            color:var(--gold2);
+            text-align:center;
+            font-family:'SpecialElite',serif;
+            font-size:12px;
+            font-weight:400;
+            letter-spacing:.7px;
+        }
+        .dashboard-shops .icons-grid {
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            max-width:560px;
+            padding:18px 0 0;
+            gap:18px 14px;
+        }
+        .dashboard-shops .app-icon-box img {
+            width:64px;
+            height:64px;
+            mix-blend-mode:screen;
+            filter:none;
+        }
+        .app-icon-item:focus-visible {
+            outline:2px solid var(--gold2);
+            outline-offset:5px;
+            border-radius:4px;
+        }
+        @media(max-width:600px) {
+            .dashboard-shops .icons-grid { grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px; }
+        }
+        @media(max-width:400px) {
+            .dashboard-shops .app-icon-box { width:62px;height:62px;border-radius:14px; }
+            .dashboard-shops .app-icon-box img { width:54px;height:54px; }
+            .dashboard-shops .icons-grid { gap:14px 8px; }
+            .dashboard-shops .app-icon-label { font-size:10px;max-width:86px; }
+        }
+
+        /* ==========================================================
+           FORUM SHELL — reconstructed from the actual Ravenclaw CSS
+           ========================================================== */
+
+        :root {
+            --hd-wrap-max-width: 1080px;
+            --hd-header-height: 56px;
+            --hd-site-banner-height: min(33vw, 355px);
+            --rave-wrap-outline-border-width: clamp(15px, 4.2vw, 25px);
+            --rave-frame-border-width: clamp(22px, 4.2vw, 35px);
+            --hd-chunk-pd-x: var(--rave-wrap-outline-border-width);
+
+            --forum-body-bg: #172234;
+            --forum-wrap-bg: #15273f;
+            --forum-body-color: #cdc0ae;
+            --forum-border: #b18c5a;
+            --forum-emphasis: #8a6a3e;
+            --forum-link: #ba9868;
+            --forum-link-hover: #ebcea7;
+            --forum-tertiary: #203756;
+        }
+
+        /* the forum itself has no 20px body inset around #wrap */
+        body:not(.preview-mode) {
+            display: block;
+            padding: 0;
+            color: var(--forum-body-color);
+            background-color: var(--forum-body-bg);
+            background-image: url('https://rave.dhog.org/styles/dhog/theme/variants/1/images/bs_body_bg.jpg');
+            background-repeat: repeat;
+            background-position: top center;
+            background-attachment: fixed;
+        }
+
+        body:not(.preview-mode) .container {
+            width: min(100%, var(--hd-wrap-max-width));
+            max-width: var(--hd-wrap-max-width);
+            min-width: 320px;
+            margin: 18px auto;
+            box-shadow: none;
+        }
+
+        /*
+          Exact decorative #wrap construction from the supplied forum CSS.
+          Unlike the old archive border-image, these lines/corners are
+          backgrounds, so they do not consume 40px of usable width.
+        */
+        body:not(.preview-mode) .outer-border {
+            --big-bg-position: top;
+            --big-bg-size: 160%;
             --sbg: url('./dashboard-assets/rave-wrap-star.svg');
             --so: 6px;
             --ss: calc(var(--cg) / 1.8);
@@ -1057,15 +1741,6 @@
         </div>
       </section>
 
-      <section class="dashboard-pets" aria-labelledby="dashboard-pets-title">
-        <h2 id="dashboard-pets-title">питомцы</h2>
-        <div class="icons-grid">
-          <a href="https://raven-hd.github.io/growables/fireflies/keeper/" class="app-icon-item">
-            <div class="app-icon-box"><img src="./dashboard-assets/firefly.webp" alt="" decoding="async"></div>
-            <span class="app-icon-label">Светлячки</span>
-          </a>
-        </div>
-      </section>
     </main>
 
     <!-- FORUM FOOTER -->
@@ -1125,6 +1800,47 @@
 </div>
 
 
+
+<script>
+(function () {
+  const header = document.getElementById('forumHeader');
+  if (!header) return;
+
+  const toggles = [...header.querySelectorAll('.forum-nav-toggle')];
+  const panels = [...header.querySelectorAll('.forum-dropdown')];
+
+  function closeMenus(except = null) {
+    toggles.forEach(btn => {
+      if (btn.dataset.menu !== except) btn.setAttribute('aria-expanded', 'false');
+    });
+    panels.forEach(panel => {
+      if (panel.dataset.dropdown !== except) panel.classList.remove('open');
+    });
+  }
+
+  toggles.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const name = btn.dataset.menu;
+      const panel = header.querySelector(`[data-dropdown="${name}"]`);
+      if (!panel) return;
+
+      const shouldOpen = !panel.classList.contains('open');
+      closeMenus();
+      if (shouldOpen) {
+        panel.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  panels.forEach(panel => panel.addEventListener('click', e => e.stopPropagation()));
+  document.addEventListener('click', () => closeMenus());
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenus();
+  });
+})();
+</script>
 
 <script>
 (function () {

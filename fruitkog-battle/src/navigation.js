@@ -1,11 +1,11 @@
 // Переключение разделов сайта и адрес страницы (?view=…).
-import { app } from "./state.js?v=121";
-import { TOURNAMENT_DEMO_ENABLED } from "./constants.js?v=121";
-import { $, $$ } from "./helpers.js?v=121";
-import { loadLobby } from "./lobby.js?v=121";
-import { loadTournaments } from "./tournament.js?v=121";
-import { loadRating } from "./rating.js?v=121";
-import { loadAdmin } from "./admin.js?v=121";
+import { app } from "./state.js?v=133";
+import { TOURNAMENT_DEMO_ENABLED } from "./constants.js?v=133";
+import { $, $$ } from "./helpers.js?v=133";
+import { loadLobby } from "./lobby.js?v=133";
+import { loadTournaments } from "./tournament.js?v=133";
+import { loadRating } from "./rating.js?v=133";
+import { loadAdmin } from "./admin.js?v=133";
 
 export function switchView(name) {
   const changed = app.currentView !== name;
@@ -49,3 +49,4 @@ export function restoreSavedView(){
   }
   switchView(requested);
 }
+

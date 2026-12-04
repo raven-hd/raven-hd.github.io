@@ -1,6 +1,6 @@
 // Общее состояние приложения: всё, что раньше было глобальными переменными app.js.
 // Читать и менять из любого модуля через объект app: app.user, app.game, app.placement …
-import { GAME_SETTING_DEFAULTS, TOURNAMENT_DEMO_STATES } from "./constants.js?v=121";
+import { GAME_SETTING_DEFAULTS, TOURNAMENT_DEMO_STATES } from "./constants.js?v=133";
 
 export const app = {
   supabase: null,
@@ -25,6 +25,8 @@ export const app = {
   tournamentLoadGeneration: 0,
   playerProfileGeneration: 0,
   profilesCache: new Map(),
+  fruitkogAvatarCache: new Map(),
+  fruitkogAvatarLoaded: new Set(),
   activeFilter: "all",
   currentView: "home",
   authReady: false,
@@ -44,6 +46,12 @@ export const app = {
   refreshGameQueued: false,
   adminPlayersCache: [],
   adminGamesCache: [],
+  adminGameCounts: null,
+  adminGamesLegacy: false,
+  adminGamesTotal: 0,
+  adminGamesHasMore: false,
+  adminGamesPageLoading: false,
+  adminGamesViewToken: 0,
   adminPlayerFilter: "all",
   adminGameFilter: "active",
   adminCurrentGameId: null,
@@ -66,9 +74,18 @@ export const app = {
   adminNotificationsLoading: false,
   adminNotificationsTimer: null,
   gameSettings: { ...GAME_SETTING_DEFAULTS },
+  rewards: {
+    mushroom_skin_unlocked: false,
+    auto_miss_uses: 0,
+    square_ship_uses: 0,
+    selected_ship_skin: "vegetable",
+  },
+  rewardsUserId: null,
+  gameBoosts: { game_id: null, auto_miss_enabled: false, square_ship_used: false },
   adminGameSettingsCache: [],
   placement: { ships: [], orientation: "h", selectedShipIndex: 0, selectedPlacedIndex: null },
   vegetablesEnabled: true,
 };
 
 try { app.vegetablesEnabled = localStorage.getItem("fruitkog-vegetables") !== "off"; } catch {}
+

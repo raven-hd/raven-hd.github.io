@@ -1,15 +1,19 @@
 // Комната матча: открыть, наблюдать, выйти, сдаться, обновление состояния матча.
-import { app } from "./state.js?v=121";
-import { $, msg } from "./helpers.js?v=121";
-import { humanError } from "./errors.js?v=121";
-import { switchView } from "./navigation.js?v=121";
-import { loadLobby } from "./lobby.js?v=121";
-import { clearPlacementDraft, loadPlacementDraft, lockPlacement, renderPlacement, unlockPlacement } from "./placement.js?v=121";
-import { refreshBattleData, refreshSpectatorData, renderBattle, renderSpectatorBattle } from "./battle.js?v=121";
+import { app } from "./state.js?v=133";
+import { $, fitSingleLineText, msg, safeStorage } from "./helpers.js?v=133";
+import { humanError } from "./errors.js?v=133";
+import { switchView } from "./navigation.js?v=133";
+import { loadLobby } from "./lobby.js?v=133";
+import { clearPlacementDraft, loadPlacementDraft, lockPlacement, renderPlacement, unlockPlacement } from "./placement.js?v=133";
+import { refreshBattleData, refreshSpectatorData, renderBattle, renderSpectatorBattle } from "./battle.js?v=133";
+import { loadFruitkogAvatars, renderFruitkogAvatar } from "./avatars.js?v=133";
+import { loadMyRewards } from "./rewards.js?v=133";
 
 export async function openGame(row) {
   app.spectatorMode = false;
   app.game = row;
+  await loadMyRewards();
+  if(app.game?.id!==row.id)return;
   app.placement = loadPlacementDraft(app.game.id);
   app.opponentFleet = null;
   setGameUrl(app.game.id,"game");
@@ -130,12 +134,12 @@ function renderRoom() {
   $("gameTypeBadge").textContent = app.game.game_type === "rated" ? "рейтинговая игра" : app.game.game_type === "tournament" ? "турнирный матч" : "без рейтинга";
   $("player1Name").textContent = app.game.player1_name || "—";
   $("player2Name").textContent = app.game.player2_name || "ожидаем игрока";
+  fitSingleLineText($("player1Name"),{max:32,min:17});
+  fitSingleLineText($("player2Name"),{max:32,min:17});
   const player1Profile = app.profilesCache.get(app.game.player1_id);
   const player2Profile = app.profilesCache.get(app.game.player2_id);
-  $("player1Avatar").textContent = player1Profile?.avatar_emoji || "";
-  $("player2Avatar").textContent = player2Profile?.avatar_emoji || "";
-  $("player1Avatar").classList.toggle("hidden",!player1Profile?.avatar_emoji);
-  $("player2Avatar").classList.toggle("hidden",!player2Profile?.avatar_emoji);
+  renderFruitkogAvatar($("player1Avatar"),app.game.player1_id,player1Profile?.avatar_emoji||"");
+  renderFruitkogAvatar($("player2Avatar"),app.game.player2_id,player2Profile?.avatar_emoji||"");
   $("player1Ready").textContent = app.game.player1_ready ? "готов" : "не готов";
   $("player2Ready").textContent = app.game.player2_ready ? "готов" : "не готов";
   const canClose = !app.spectatorMode && app.game.game_type !== "tournament" && app.game.player1_id === app.user.id && ["waiting","placing"].includes(app.game.status);
@@ -180,9 +184,10 @@ function renderRoom() {
 async function loadRoomProfiles() {
   const ids = [app.game?.player1_id,app.game?.player2_id].filter(Boolean);
   if (!ids.length) return;
-  const {data,error} = await app.supabase.from("profiles")
-    .select("user_id,account_type,avatar_emoji")
-    .in("user_id",ids);
+  const [{data,error}] = await Promise.all([
+    app.supabase.from("profiles").select("user_id,account_type,avatar_emoji").in("user_id",ids),
+    loadFruitkogAvatars(ids)
+  ]);
   if (error) return console.error(error);
   (data || []).forEach(player => app.profilesCache.set(player.user_id,player));
 }
@@ -269,6 +274,7 @@ async function refreshGameOnce() {
   }
 
   if (app.game.status === "placing") {
+    const placementWasHidden = $("placementPanel").classList.contains("hidden");
     $("placementPanel").classList.remove("hidden");
     $("battlePanel").classList.add("hidden");
     if (isMeReady()) {
@@ -278,6 +284,9 @@ async function refreshGameOnce() {
     } else {
       unlockPlacement();
       renderPlacement();
+      if (placementWasHidden && app.currentView === "game") {
+        $("placementHelp").open=safeStorage.get(`fruitkog-placement-help-hidden:${app.user.id}`)!=="1";
+      }
     }
     return;
   }
@@ -345,7 +354,11 @@ export async function restoreGame(){
     app.spectatorMode=!!watchId&&!participant;
     if(participant&&watchId)setGameUrl(id,"game");
     app.game=data;
-    if(participant)app.placement=loadPlacementDraft(id);
+    if(participant){
+      await loadMyRewards();
+      if(app.game?.id!==id)return;
+      app.placement=loadPlacementDraft(id);
+    }
     $("placementPanel").classList.add("hidden");
     $("battlePanel").classList.add("hidden");
     renderRoom();
@@ -366,3 +379,4 @@ export async function returnToLobby(){
   switchView("play");
   if(channel)await app.supabase.removeChannel(channel);
 }
+

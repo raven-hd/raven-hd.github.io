@@ -1,24 +1,29 @@
 // Точка входа: привязка кнопок и запуск приложения.
-import { createClient } from "../vendor/supabase.js?v=121";
-import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../config.js?v=121";
-import { app } from "./state.js?v=121";
-import { TOURNAMENT_DEMO_ENABLED, configured } from "./constants.js?v=121";
-import { $, $$, bind, msg } from "./helpers.js?v=121";
-import { loadPublicGameSettings } from "./settings.js?v=121";
-import { restoreSavedView, switchView } from "./navigation.js?v=121";
-import { guestLogin, handleSession, login, logout, openAuth, register, renderAccount, retryInitialSession, retryProfileLoad, sendPasswordLink, setAuthTab, showPasswordDialog, updatePassword } from "./auth.js?v=121";
-import { createGame, loadLobby, renderActiveGames, resyncLobby } from "./lobby.js?v=121";
-import { exitPreGame, resyncGame, returnToLobby, surrenderGame } from "./room.js?v=121";
-import { buildBoard, syncVegetableMode } from "./board.js?v=121";
-import { cancelPlacementDrag, emptyPlacement, endPlacementDrag, movePlacementDrag, ready, renderPlacement, savePlacementDraft } from "./placement.js?v=121";
-import { activateTournamentSection, changeTournamentApplication, loadTournaments, resetTournamentDeadlineInput } from "./tournament.js?v=121";
-import { renderTournamentDemoState, updateTournamentDemoControls } from "./tournament-demo.js?v=121";
-import { loadRating, openPlayerProfile } from "./rating.js?v=121";
-import { closeAdminNotifications, markAdminNotificationsRead, toggleAdminNotifications } from "./admin-notifications.js?v=121";
-import { adminCancelGame, loadAdmin, publishAdminAnnouncement, renderAdminPlayers, runSecurityAudit, setActiveAdminFilter } from "./admin.js?v=121";
-import { closeAdminTournament, configureTournamentQualifiers, createAdminTournament, deleteAdminTournament, generateTournament, saveTournamentFormat, saveTournamentRegistrationDeadline, setAdminTournamentArchived, startQualifierTiebreak, startTournamentPlayoff, startTournamentQualifiers } from "./admin-tournaments.js?v=121";
+import { createClient } from "../vendor/supabase.js?v=133";
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../config.js?v=133";
+import { app } from "./state.js?v=133";
+import { TOURNAMENT_DEMO_ENABLED, configured } from "./constants.js?v=133";
+import { $, $$, bind, msg, safeStorage } from "./helpers.js?v=133";
+import { loadPublicGameSettings } from "./settings.js?v=133";
+import { restoreSavedView, switchView } from "./navigation.js?v=133";
+import { guestLogin, handleSession, login, logout, openAuth, register, renderAccount, retryInitialSession, retryProfileLoad, sendPasswordLink, setAuthTab, showPasswordDialog, updatePassword } from "./auth.js?v=133";
+import { createGame, loadLobby, renderActiveGames, resyncLobby } from "./lobby.js?v=133";
+import { exitPreGame, resyncGame, returnToLobby, surrenderGame } from "./room.js?v=133";
+import { buildBoard, syncVegetableMode } from "./board.js?v=133";
+import { cancelPlacementDrag, emptyPlacement, endPlacementDrag, movePlacementDrag, ready, renderPlacement, savePlacementDraft } from "./placement.js?v=133";
+import { activateTournamentSection, changeTournamentApplication, loadTournaments, resetTournamentDeadlineInput } from "./tournament.js?v=133";
+import { renderTournamentDemoState, updateTournamentDemoControls } from "./tournament-demo.js?v=133";
+import { loadRating, openPlayerProfile } from "./rating.js?v=133";
+import { closeAdminNotifications, loadAdminNotifications, markAdminNotificationsRead, toggleAdminNotifications } from "./admin-notifications.js?v=133";
+import { adminCancelGame, loadAdmin, loadMoreAdminGames, publishAdminAnnouncement, renderAdminPlayers, runSecurityAudit, setActiveAdminFilter } from "./admin.js?v=133";
+import { closeAdminTournament, configureTournamentQualifiers, createAdminTournament, deleteAdminTournament, generateTournament, saveTournamentFormat, saveTournamentRegistrationDeadline, setAdminTournamentArchived, startQualifierTiebreak, startTournamentPlayoff, startTournamentQualifiers } from "./admin-tournaments.js?v=133";
+import { openAvatarPicker, saveAvatarChoice } from "./avatars.js?v=133";
+import { bindAdminRewards } from "./admin-rewards.js?v=133";
+
+import { decideAchievement } from "./achievements.js?v=133";
 
 function wire(){
+  bindAdminRewards();
   // Только кнопки меню. У <body> тоже есть data-view (там хранится текущий раздел), и раньше
   // обработчик вешался и на него: любой клик по странице заново открывал текущий раздел и
   // перезагружал его данные (в админке — 6 запросов на каждый клик), а медленный ответ мог
@@ -27,6 +32,8 @@ function wire(){
   bind("openAuthBtn","click",()=>openAuth("login"));
   bind("adminNotificationBtn","click",toggleAdminNotifications);
   bind("adminMarkAllNotificationsBtn","click",()=>markAdminNotificationsRead(null));
+  bind("achievementApproveBtn","click",async()=>{if(await decideAchievement(true))loadAdminNotifications(false);});
+  bind("achievementRejectBtn","click",async()=>{if(await decideAchievement(false))loadAdminNotifications(false);});
   document.addEventListener("pointerdown",event=>{
     if(!$("adminNotificationShell").contains(event.target))closeAdminNotifications();
     $$(".lobby-mode-help[open], .placement-help[open], .tournament-results-help[open], .auth-field-help[open]").forEach(details=>{
@@ -54,6 +61,8 @@ function wire(){
   bind("updatePasswordBtn","click",updatePassword);
   bind("guestBtn","click",guestLogin);
   bind("logoutBtn","click",logout);
+  bind("avatarEditBtn","click",openAvatarPicker);
+  bind("saveAvatarBtn","click",saveAvatarChoice);
   bind("openPlayerProfileBtn","click",()=>{
     $("profileDialog").close();
     if(app.profile?.account_type==="registered")openPlayerProfile(app.profile.user_id);
@@ -103,10 +112,12 @@ function wire(){
     app.adminPlayerFilter=button.dataset.adminPlayerFilter;renderAdminPlayers();
   }));
   $$('[data-admin-game-filter]').forEach(button=>button.addEventListener("click",async()=>{
+    if(app.adminLoading)return;
     app.adminGameFilter=button.dataset.adminGameFilter;
     setActiveAdminFilter("[data-admin-game-filter]","adminGameFilter",app.adminGameFilter);
     await loadAdmin();
   }));
+  bind("adminGamesLoadMoreBtn","click",loadMoreAdminGames);
   bind("adminCancelGameBtn","click",()=>app.adminCurrentGameId&&adminCancelGame(app.adminCurrentGameId));
   bind("adminCloseDialogBtn","click",()=>$("adminGameDialog").close());
   $$('[data-game-filter]').forEach(button=>button.addEventListener("click",()=>{
@@ -121,6 +132,11 @@ function wire(){
   bind("placementBoard","pointercancel",cancelPlacementDrag);
   bind("resetFleetBtn","click",()=>{app.placement=emptyPlacement();savePlacementDraft();renderPlacement();});
   bind("readyBtn","click",ready);
+  bind("placementHelpDismissBtn","click",()=>$("placementHelp").removeAttribute("open"));
+  bind("placementHelpNeverBtn","click",()=>{
+    if(app.user)safeStorage.set(`fruitkog-placement-help-hidden:${app.user.id}`,"1");
+    $("placementHelp").removeAttribute("open");
+  });
 }
 
 async function init(){
@@ -179,3 +195,4 @@ async function init(){
 }
 
 init();
+

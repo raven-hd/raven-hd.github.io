@@ -1,11 +1,12 @@
 // Вход и выход, регистрация, гостевой профиль, пароль, блок аккаунта в шапке, обработка сессии.
-import { app } from "./state.js?v=121";
-import { $, cleanName, msg, wait } from "./helpers.js?v=121";
-import { humanError } from "./errors.js?v=121";
-import { restoreSavedView, switchView } from "./navigation.js?v=121";
-import { loadLobby, renderCreateOptions, subscribeToLobby } from "./lobby.js?v=121";
-import { restoreGame, setGameUrl } from "./room.js?v=121";
-import { closeAdminNotifications, renderAdminNotifications, startAdminNotificationPolling } from "./admin-notifications.js?v=121";
+import { app } from "./state.js?v=133";
+import { $, cleanName, msg, wait } from "./helpers.js?v=133";
+import { humanError } from "./errors.js?v=133";
+import { restoreSavedView, switchView } from "./navigation.js?v=133";
+import { loadLobby, renderCreateOptions, subscribeToLobby } from "./lobby.js?v=133";
+import { restoreGame, setGameUrl } from "./room.js?v=133";
+import { closeAdminNotifications, renderAdminNotifications, startAdminNotificationPolling } from "./admin-notifications.js?v=133";
+import { loadFruitkogAvatars, renderFruitkogAvatar } from "./avatars.js?v=133";
 
 export function setAuthTab(name) {
   const names = ["login","register","guest"];
@@ -94,12 +95,11 @@ export function renderAccount() {
 
   const btn = document.createElement("button");
   btn.type = "button";
-  if (app.profile.avatar_emoji) {
-    const avatar = document.createElement("span");
-    avatar.className = "account-avatar";
-    avatar.textContent = app.profile.avatar_emoji;
-    btn.appendChild(avatar);
-  }
+  const avatar = document.createElement("span");
+  avatar.className = "account-avatar";
+  avatar.id = "accountAvatar";
+  renderFruitkogAvatar(avatar,app.user.id,app.profile.avatar_emoji||"");
+  btn.appendChild(avatar);
   const accountName = document.createElement("span");
   accountName.className = "account-name";
   accountName.textContent = app.profile.display_name;
@@ -113,8 +113,7 @@ export function renderAccount() {
     btn.appendChild(warning);
   }
   btn.addEventListener("click", () => {
-    $("profileAvatar").textContent = app.profile.avatar_emoji || "🍏";
-    $("profileAvatar").classList.remove("hidden");
+    renderFruitkogAvatar($("profileAvatar"),app.user.id,app.profile.avatar_emoji||"🍏");
     $("profileName").textContent = app.profile.display_name;
     $("profileEmail").textContent = app.profile.account_type === "guest"
       ? "гостевой аккаунт без email"
@@ -335,6 +334,8 @@ export async function handleSession(session){
   app.authReady=false;
   app.user=nextUser;
   app.profile=null;
+  app.fruitkogAvatarCache.clear();
+  app.fruitkogAvatarLoaded.clear();
   if(!nextUser){app.authError=false;app.profileRetryUser=null;app.profileRetries=0;}
   renderAccount();
   if(app.user){
@@ -365,6 +366,13 @@ export async function handleSession(session){
   }
   app.authReady=true;
   renderAccount();
+  if(app.user){
+    loadFruitkogAvatars([app.user.id]).then(()=>{
+      if(generation!==app.sessionGeneration)return;
+      renderAccount();
+      if($("profileDialog").open)renderFruitkogAvatar($("profileAvatar"),app.user.id,app.profile?.avatar_emoji||"🍏");
+    });
+  }
   startAdminNotificationPolling();
   if(app.user){
     await subscribeToLobby();
@@ -374,3 +382,4 @@ export async function handleSession(session){
   }
   restoreSavedView();
 }
+

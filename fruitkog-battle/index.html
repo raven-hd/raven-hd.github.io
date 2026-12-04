@@ -13,7 +13,7 @@
   <link rel="manifest" href="./site.webmanifest?v=126">
   <meta name="theme-color" content="#39492A">
   <script src="./boot.js?v=42"></script>
-<link rel="stylesheet" href="./styles.css?v=125">
+<link rel="stylesheet" href="./styles.css?v=135">
 </head>
 <body data-view="home">
   <header class="site-header">
@@ -524,6 +524,10 @@
           </div>
           <div id="adminGames"></div>
           <p id="adminGamesEmpty" class="muted">матчей нет.</p>
+          <div id="adminGamesPagination" class="hidden">
+            <p id="adminGamesLoadedCount" class="muted"></p>
+            <button id="adminGamesLoadMoreBtn" type="button">показать еще</button>
+          </div>
         </section>
         <p id="adminMessage" class="message"></p>
       </div>
@@ -571,12 +575,17 @@
         <div class="section-head placement-head">
           <div class="placement-title-row">
             <h2>ваша грядка</h2>
-            <details class="placement-help">
+            <details id="placementHelp" class="placement-help">
               <summary aria-label="правила расстановки" title="правила расстановки">?</summary>
               <div class="placement-help-popover">
-                <strong>правила расстановки</strong>
-                <p>кликните по высаженному овощу, чтобы повернуть его. зажмите плод и перетащите, чтобы переместить.</p>
-                <p>овощи не могут соприкасаться сторонами или углами.</p>
+                <strong>как спрятать урожай</strong>
+                <p>выберите овощ в списке и нажмите на клетку грядки. нажмите на высаженный овощ, чтобы повернуть его, или перетащите, чтобы переместить.</p>
+                <p>овощи не могут соприкасаться даже углами.</p>
+                <p>листик в углу грядки включает и отключает изображения овощей. на правила игры это не влияет.</p>
+                <div class="placement-help-actions">
+                  <button id="placementHelpDismissBtn" type="button">понятно</button>
+                  <button id="placementHelpNeverBtn" type="button">больше не показывать</button>
+                </div>
               </div>
             </details>
           </div>
@@ -591,6 +600,26 @@
           <aside class="fleet-panel">
             <div class="fleet-heading"><h3>ваш урожай</h3><span id="placementCounter" class="badge">высажено 0 из 10</span></div>
             
+            <div id="squareShipReward" class="placement-reward hidden">
+              <label class="placement-reward-toggle" for="squareShipToggle">
+                <input id="squareShipToggle" type="checkbox">
+                <span>
+                  <strong>корабль 2×2</strong>
+                  <small>заменит сельдерей · осталось: <b id="squareShipUses">0</b></small>
+                </span>
+              </label>
+            </div>
+
+            <div id="autoMissReward" class="placement-reward hidden">
+              <label class="placement-reward-toggle" for="autoMissToggle">
+                <input id="autoMissToggle" type="checkbox">
+                <span>
+                  <strong>автопромахи</strong>
+                  <small>пометить клетки вокруг потопленного корабля · осталось: <b id="autoMissUses">0</b></small>
+                </span>
+              </label>
+            </div>
+
             <div id="shipPalette" class="ship-palette"></div>
 
             <div class="placement-actions">
@@ -620,7 +649,7 @@
             <h3 id="enemyBoardTitle">грядка соперника</h3>
             <div class="board-scroll"><div id="enemyBoard" class="board"></div></div>
             <div id="shotBar" class="shot-bar">
-              <span id="shotHint">нажмите на клетку соперника</span>
+              <span id="shotHint">проверьте клетку на грядке соперника</span>
             </div>
           </div>
         </div>
@@ -670,7 +699,7 @@
         <input id="registerNick" maxlength="48">
       </div>
       <label class="field"><span>email</span><input id="registerEmail" type="email" autocomplete="email"></label>
-      <label class="field"><span>пароль</span><input id="registerPassword" type="password" minlength="8"></label>
+      <label class="field"><span>пароль</span><input id="registerPassword" type="password" minlength="8" aria-describedby="registerPasswordHint"><small id="registerPasswordHint" class="auth-password-hint">не менее 8 символов</small></label>
       <label class="field"><span>повторите пароль</span><input id="registerPassword2" type="password" minlength="8"></label>
       <button id="registerBtn" class="primary full" type="button">создать аккаунт</button>
       <p id="registerMessage" class="message"></p>
@@ -722,18 +751,49 @@
     </section>
   </dialog>
 
+  <dialog id="avatarPickerDialog" class="avatar-picker-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="закрыть">×</button></form>
+    <section class="dialog-pane">
+      <p class="eyebrow">профиль</p>
+      <h2>выбрать аватар</h2>
+      <div id="avatarPickerGrid" class="avatar-picker-grid" role="group" aria-label="овощные аватары"></div>
+      <button id="saveAvatarBtn" class="primary full" type="button" disabled>сохранить аватар</button>
+      <p id="avatarPickerMessage" class="message" role="status"></p>
+    </section>
+  </dialog>
+
   <dialog id="playerProfileDialog" class="player-profile-dialog">
     <form method="dialog" class="dialog-close"><button>×</button></form>
     <section class="dialog-pane">
       <p class="eyebrow">профиль игрока</p>
       <div class="public-profile-head">
-        <div id="publicProfileAvatar" class="profile-avatar public-profile-avatar" aria-label="аватар игрока">🍏</div>
+        <div class="avatar-edit-wrap">
+          <div id="publicProfileAvatar" class="profile-avatar public-profile-avatar" aria-label="аватар игрока">🍏</div>
+          <button id="avatarEditBtn" class="avatar-edit-btn hidden" type="button" aria-label="сменить аватар" title="сменить аватар">✎</button>
+        </div>
         <div class="public-profile-identity">
           <h2 id="publicProfileName">игрок</h2>
           <span id="publicProfileVerified" class="badge hidden"></span>
         </div>
       </div>
       <div id="publicProfileStats" class="public-profile-stats"></div>
+
+      <section id="profileSkinInventory" class="profile-skin-inventory hidden">
+        <div class="section-head profile-skin-head">
+          <div>
+            <p class="eyebrow">склад</p>
+            <h3>скины кораблей</h3>
+          </div>
+        </div>
+        <div id="profileSkinGrid" class="profile-skin-grid"></div>
+        <p id="profileSkinMessage" class="message"></p>
+      </section>
+
+
+      <section id="publicProfileAchievements" class="profile-achievements hidden" aria-label="ачивки игрока">
+        <div class="section-head"><div><p class="eyebrow">достижения</p><h3>ачивки</h3></div></div>
+        <div id="publicProfileAchievementGrid" class="achievement-grid"></div>
+      </section>
       <div class="section-head public-history-head">
         <div>
           <p class="eyebrow">последние матчи</p>
@@ -747,6 +807,95 @@
       </details>
       <p id="publicProfileHistoryEmpty" class="muted">завершенных матчей пока нет.</p>
       <p id="publicProfileMessage" class="message"></p>
+    </section>
+  </dialog>
+
+  <dialog id="adminRewardDialog" class="admin-reward-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="закрыть">×</button></form>
+    <section class="dialog-pane">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">награды игрока</p>
+          <h2 id="adminRewardPlayerName">игрок</h2>
+        </div>
+      </div>
+
+      <div class="admin-reward-form">
+        <label class="field">
+          <span>награда</span>
+          <select id="adminRewardType">
+            <option value="auto_miss">автопромахи</option>
+            <option value="square_ship">корабль 2×2</option>
+            <option value="mushroom_skin">грибной скин</option>
+          </select>
+        </label>
+
+        <label id="adminRewardUseModeField" class="field">
+          <span>ограничение по играм</span>
+          <select id="adminRewardUseMode">
+            <option value="games">количество игр</option>
+            <option value="unlimited">без лимита игр</option>
+          </select>
+        </label>
+
+        <label id="adminRewardUsesField" class="field">
+          <span>количество игр</span>
+          <input id="adminRewardUses" type="number" min="1" max="10000" value="5" inputmode="numeric">
+        </label>
+
+        <label class="field">
+          <span>срок действия</span>
+          <select id="adminRewardExpiryMode">
+            <option value="never">бессрочно</option>
+            <option value="7">7 дней</option>
+            <option value="30">30 дней</option>
+            <option value="90">90 дней</option>
+            <option value="date">конкретная дата</option>
+          </select>
+        </label>
+
+        <label id="adminRewardExpiryDateField" class="field hidden">
+          <span>действует до</span>
+          <input id="adminRewardExpiryDate" type="datetime-local">
+        </label>
+
+        <label class="field admin-reward-source">
+          <span>источник</span>
+          <input id="adminRewardSource" maxlength="120" placeholder="например, Фруктоког 2026 — I место">
+        </label>
+
+        <button id="adminRewardGrantBtn" class="primary" type="button">выдать награду</button>
+      </div>
+
+      <p id="adminRewardMessage" class="message"></p>
+
+      <div class="section-head admin-reward-history-head">
+        <div>
+          <p class="eyebrow">история</p>
+          <h3>выданные награды</h3>
+        </div>
+      </div>
+      <div id="adminRewardHistory" class="admin-reward-history"></div>
+      <p id="adminRewardHistoryEmpty" class="muted">наград пока нет.</p>
+
+      <div class="button-row admin-dialog-actions">
+        <button id="adminRewardCloseBtn" type="button">закрыть</button>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog id="achievementReviewDialog" class="achievement-review-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="закрыть">×</button></form>
+    <section class="dialog-pane">
+      <p class="eyebrow">проверка ачивки</p>
+      <h2 id="achievementReviewPlayer">игрок</h2>
+      <p id="achievementReviewTitle" class="achievement-review-title"></p>
+      <p id="achievementReviewEvidence" class="muted"></p>
+      <div class="achievement-review-actions">
+        <button id="achievementApproveBtn" class="primary" type="button">подтвердить выдачу</button>
+        <button id="achievementRejectBtn" type="button">отклонить</button>
+      </div>
+      <p id="achievementReviewMessage" class="message" role="status"></p>
     </section>
   </dialog>
 
@@ -917,6 +1066,7 @@
     <span>сначала выполните SQL и заполните <code>config.js</code>.</span>
   </div>
 
-  <script type="module" src="./src/main.js?v=121"></script>
+  <script type="module" src="./src/main.js?v=133"></script>
 </body>
 </html>
+
